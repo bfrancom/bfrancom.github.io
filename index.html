@@ -1,10 +1,73 @@
 ---
-# You don't need to edit this file, it's empty on purpose.
-# Edit theme's home layout instead if you wanna make some changes
-# See: https://jekyllrb.com/docs/themes/#overriding-theme-defaults
-layout: home
-author_profile: true
+layout: default
+studio: true
+classes: studio
+title: "Ben Francom — Ink drawings & illustration"
+description: "I start with a random line. Then I find out who lives next door. A selection of ink drawings by Ben Francom in St. George, Utah."
+header:
+  og_image: /assets/ink/neighbors.webp
+  og_image_alt: "Interlocking faces and creatures drawn in ink by Ben Francom"
 ---
+<main id="main" class="folio">
+  {% unless paginator.page > 1 %}
+  <section class="opening">
+    <div>
+      <p class="label">Ben Francom &nbsp; / &nbsp; Ink drawings</p>
+      <h1>I start with<br>a random<br><em>line.</em></h1>
+      <p>Sometimes it’s a nose. Sometimes it’s the unfortunate backside of something I haven’t invented yet.</p>
+      <a class="action" href="#sketchbook">Open the sketchbook ↓</a>
+    </div>
+    <a href="{{ '/assets/ink/neighbors.webp' | relative_url }}" aria-label="View the full drawing of interlocking neighbors">
+      <img src="{{ '/assets/ink/neighbors.webp' | relative_url }}" alt="A scowling face, a bird and a sleepy creature with very small teeth share the page." fetchpriority="high">
+    </a>
+  </section>
+
+  <section id="sketchbook">
+    <p class="label">01 / Selected drawings</p>
+    <h2>Involuntary Neighbors</h2>
+    <p>I draw a creature and see what’s left over. That’s usually where the next one lives. Occasionally they share an organ.</p>
+    <p class="process">These web previews were cleaned with AI from my sketchbook photos. Some lines differ from the originals.</p>
+    <div class="plates">
+      {% for work in site.data.ink %}
+        {% assign source = work.file | prepend: '/assets/ink/' | relative_url %}
+        <figure>
+          <a href="{{ source }}"><img src="{{ source }}" alt="{{ work.alt | escape }}" loading="lazy"></a>
+          <figcaption>{{ work.caption }} <a href="{{ source }}" aria-label="View {{ work.caption | escape }} at full size">Full size ↗</a></figcaption>
+        </figure>
+      {% endfor %}
+    </div>
+    <a class="action" href="{{ '/art/' | relative_url }}">Browse the art archive →</a>
+  </section>
+
+  <section id="inquiries" class="contact">
+    <div>
+      <p class="label">02 / St. George, Utah</p>
+      <h2>Have a wall?</h2>
+      <p>I’m Ben. I draw these things by hand. Sometimes I turn the page to see who else is in there.</p>
+      <p>For an original drawing, a mural or a collaboration, tell me what you have in mind. If there’s a wall involved, a rough size helps.</p>
+    </div>
+    <form name="art-inquiry" method="post" data-netlify="true" netlify-honeypot="bot-field" action="{{ '/inquiry-received/' | relative_url }}">
+      <input type="hidden" name="form-name" value="art-inquiry">
+      <div hidden><label>Leave blank <input name="bot-field" tabindex="-1" autocomplete="off"></label></div>
+      <label>Your name<input name="name" autocomplete="name" required maxlength="100"></label>
+      <label>Email<input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+      <label>What are you thinking?<textarea name="message" rows="4" required maxlength="4000"></textarea></label>
+      <button class="action" type="submit">Send inquiry →</button>
+    </form>
+  </section>
+  {% endunless %}
+
+  <section id="writing">
+    <h2><a href="{{ '/posts/' | relative_url }}">Posts →</a></h2>
+    <ul>
+      {% assign recent = paginator.posts | default: site.posts %}
+      {% for post in recent limit: 5 %}
+        <li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></li>
+      {% endfor %}
+    </ul>
+    {% include paginator.html %}
+  </section>
+</main>
 <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
 <script>
     if (window.netlifyIdentity) {
