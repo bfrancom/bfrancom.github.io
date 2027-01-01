@@ -14,7 +14,7 @@
 # You can create any custom variable you would like, and they will be accessible
 # in the templates via {{ site.myvariable }}.
 #
-repository: bfrancom/tester-benz
+repository: bfrancom/bfrancom.github.io
 
 title: Ben Francom's Blog
 email:
@@ -27,7 +27,7 @@ search: true
 
 # Build settings
 #markdown: kramdown
-remote_theme: "mmistakes/minimal-mistakes@4.26.2"
+remote_theme: "mmistakes/minimal-mistakes@4.28.1"
 # Outputting
 permalink: /:categories/:title/
 paginate: 5 # amount of posts to show
