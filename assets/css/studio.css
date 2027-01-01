@@ -1,0 +1,97 @@
+.studio {
+  --ink: #171611;
+  --paper: #faf7ed;
+  --red: #b3311a;
+  background: var(--paper);
+  color: var(--ink);
+}
+.studio .greedy-nav { background: var(--paper); }
+.studio .site-title {
+  font: bold 1.3rem Georgia, serif;
+  letter-spacing: -.05em;
+  color: var(--ink);
+}
+.studio .masthead { border-color: var(--ink); }
+.studio .masthead__inner-wrap, .folio {
+  width: min(90%, 1190px);
+  margin: auto;
+  padding-inline: 0;
+}
+#main.folio { padding: 0; font: 400 clamp(18px, 1.6vw, 23px)/1.5 Georgia, serif; }
+.folio a { color: inherit; text-underline-offset: .18em; }
+.folio a:hover { color: var(--red); }
+.folio section { padding: clamp(44px, 6vw, 98px) 0; }
+.folio section + section { border-top: 1px solid; }
+.folio h1, .folio h2 {
+  color: inherit;
+  font-family: Georgia, serif;
+  margin: 0 0 .35em;
+  letter-spacing: -.065em;
+  line-height: .94;
+  padding: 0;
+  border: 0;
+}
+.folio h1 { font-size: clamp(60px, 8vw, 112px); }
+.folio h2 { font-size: clamp(42px, 6vw, 84px); }
+.folio em, .folio .label { color: var(--red); }
+.folio p { max-width: 42ch; margin: 0 0 1.5em; }
+.folio .label, .folio figcaption {
+  font: bold 14px/1.4 'Courier New', monospace;
+  letter-spacing: .04em;
+}
+.folio .label { text-transform: uppercase; }
+.folio .opening, .folio .plates, .folio .contact {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(32px, 5vw, 80px);
+}
+.folio .opening { align-items: center; padding-top: 3vw; }
+.folio a:has(img) { mix-blend-mode: multiply; }
+.folio img { width: 100%; display: block; }
+.folio .opening img { height: clamp(480px, 49vw, 710px); object-fit: cover; }
+.folio .action {
+  display: inline-block;
+  font: bold 16px/1.4 Arial, sans-serif;
+  text-decoration: none;
+  color: white;
+  background: var(--ink);
+  padding: .95em 1.35em;
+  border: none;
+  border-radius: 2em;
+  cursor: pointer;
+}
+.folio .action:hover { background: var(--red); color: white; }
+.folio figure { display: block; margin: 0; }
+.folio figure a { display: block; }
+.folio figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: .5em;
+  margin: 1em 0 2.5em;
+  color: inherit;
+}
+.folio form { background: transparent; margin: 0; padding: 0; }
+.folio label { font: bold 16px/1.5 Arial, sans-serif; color: inherit; }
+.folio input:not([type=hidden]), .folio textarea {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  margin: .45em 0 1em;
+  padding: .7em;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: 18px/1.4 Georgia, serif;
+}
+.folio :focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+#writing > ul { padding: 0; list-style: none; }
+#writing > ul > li { margin: .65em 0; }
+@media (max-width: 720px) {
+  .folio .opening, .folio .plates, .folio .contact { grid-template-columns: 1fr; }
+  .folio .opening { padding-top: 40px; }
+  .folio h1 { font-size: clamp(52px, 14vw, 90px); }
+  .folio .opening img { height: auto; }
+  .folio .plates { gap: 0; }
+}
+.folio .process { font: 16px/1.5 Arial, sans-serif; max-width: 62ch; }
